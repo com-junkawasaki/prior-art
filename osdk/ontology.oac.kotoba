@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/prior-art
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.priorartdisclosure.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/prior-art")
+  (:iri-base "https://itonami.cloud/ns/prior-art-disclosure#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :prior-art-disclosure/DisclosureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :prior-art-disclosure/entityId)
+    (:required [:prior-art-disclosure/entityId :prior-art-disclosure/disclosureId :prior-art-disclosure/subject :prior-art-disclosure/publicationDateUtc :prior-art-disclosure/fixedReposCount :prior-art-disclosure/isPublished])
+    (:invariant "A DisclosureRecord must have at least one IntegrityManifest with verificationPassed=true before isPublished can be set to true.")
+    (:meaning "Ensures that every disclosure record follows the defensive publication lifecycle from draft through verification to indexed publication."))
+
+  (class :prior-art-disclosure/TechnicalDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :prior-art-disclosure/entityId)
+    (:required [:prior-art-disclosure/entityId :prior-art-disclosure/tdCommonsId :prior-art-disclosure/title :prior-art-disclosure/sequenceNumber :prior-art-disclosure/hasMarkdownSource :prior-art-disclosure/hasPdfRender])
+    (:invariant "A TechnicalDisclosure must have both hasMarkdownSource=true and hasPdfRender=true to satisfy indexability requirements.")
+    (:meaning "Guarantees that each technical disclosure is individually indexable with Dublin Core and citation metadata for Scholar and patent examiner d"))
+
+  (class :prior-art-disclosure/IntegrityManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :prior-art-disclosure/entityId)
+    (:required [:prior-art-disclosure/entityId :prior-art-disclosure/manifestType :prior-art-disclosure/checksumAlgorithm :prior-art-disclosure/entryCount :prior-art-disclosure/lastVerifiedUtc :prior-art-disclosure/verificationPassed])
+    (:invariant "Every IntegrityManifest entryCount must equal the number of files in the disclosure directory tree at the time of manifest generation.")
+    (:meaning "Maintains a verifiable chain of cryptographic checksums from source files through rendered outputs to published artifacts."))
+
+  (class :prior-art-disclosure/SoftwareHeritageRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :prior-art-disclosure/entityId)
+    (:required [:prior-art-disclosure/entityId :prior-art-disclosure/requestId :prior-art-disclosure/originUrl :prior-art-disclosure/archiveStatus :prior-art-disclosure/submittedUtc :prior-art-disclosure/isArchived])
+    (:invariant "A DisclosureRecord with isPublished=true must have at least one SoftwareHeritageRequest with isArchived=true.")
+    (:meaning "Enforces the commitment to preserve source code in the Software Heritage universal archive as part of the defensive publication process."))
+
+  (class :prior-art-disclosure/WaybackSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :prior-art-disclosure/entityId)
+    (:required [:prior-art-disclosure/entityId :prior-art-disclosure/snapshotUrl :prior-art-disclosure/captureTimestamp :prior-art-disclosure/httpStatus :prior-art-disclosure/isAvailable :prior-art-disclosure/archiveOrgId])
+    (:invariant "A TechnicalDisclosure must be linked to at least one TsaCertificate with isValid=true before its parent DisclosureRecord can be marked publi")
+    (:meaning "Binds technical disclosures to trusted timestamps so that the publication date is cryptographically provable independent of the repository."))
+
+  (class :prior-art-disclosure/TsaCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :prior-art-disclosure/entityId)
+    (:required [:prior-art-disclosure/entityId :prior-art-disclosure/certificateId :prior-art-disclosure/issuerName :prior-art-disclosure/issuedUtc :prior-art-disclosure/expiresUtc :prior-art-disclosure/isValid])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Trusted Timestamp Authority certificate used to cryptographically timestamp disclosure artifacts."))
+
+  (relation :prior-art-disclosure/containsTechnicalDisclosure
+    (:from :prior-art-disclosure/DisclosureRecord)
+    (:to :prior-art-disclosure/TechnicalDisclosure)
+    (:foreign-key :prior-art-disclosure/entityId))
+
+  (relation :prior-art-disclosure/verifiedByManifest
+    (:from :prior-art-disclosure/DisclosureRecord)
+    (:to :prior-art-disclosure/IntegrityManifest)
+    (:foreign-key :prior-art-disclosure/entityId))
+
+  (relation :prior-art-disclosure/archivedViaHeritage
+    (:from :prior-art-disclosure/DisclosureRecord)
+    (:to :prior-art-disclosure/SoftwareHeritageRequest)
+    (:foreign-key :prior-art-disclosure/entityId))
+
+  (relation :prior-art-disclosure/snapshottedByWayback
+    (:from :prior-art-disclosure/DisclosureRecord)
+    (:to :prior-art-disclosure/WaybackSnapshot)
+    (:foreign-key :prior-art-disclosure/entityId))
+
+  (relation :prior-art-disclosure/timestampedByCertificate
+    (:from :prior-art-disclosure/TechnicalDisclosure)
+    (:to :prior-art-disclosure/TsaCertificate)
+    (:foreign-key :prior-art-disclosure/entityId))
+
+  (cross-relation :prior-art-disclosure/priorArtDisclosureToRepositoryAnchor
+    (:from :prior-art-disclosure/DisclosureRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :prior-art-disclosure/repositoryAnchorId))
+
+  (cross-relation :prior-art-disclosure/priorArtDisclosureToCanonicalParent
+    (:from :prior-art-disclosure/DisclosureRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :prior-art-disclosure/canonicalTargetId))
+
+  (action :prior-art-disclosure/publish-disclosure
+    (:target :prior-art-disclosure/DisclosureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a disclosure record as published and triggers site index generation."))
+
+  (action :prior-art-disclosure/verify-integrity
+    (:target :prior-art-disclosure/IntegrityManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs SHA256 verification against all files listed in the manifest and updates verification status."))
+
+  (action :prior-art-disclosure/submit-heritage-request
+    (:target :prior-art-disclosure/SoftwareHeritageRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and submits a Software Heritage archive request for the disclosure's source code."))
+
+  (action :prior-art-disclosure/capture-wayback-snapshot
+    (:target :prior-art-disclosure/WaybackSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Requests an Internet Archive snapshot of the published disclosure page."))
+
+  (action :prior-art-disclosure/request-tsa-timestamp
+    (:target :prior-art-disclosure/TsaCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a technical disclosure artifact to a Trusted Timestamp Authority for cryptographic timestamping."))
+
+)

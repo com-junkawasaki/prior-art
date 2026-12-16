@@ -1,0 +1,102 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/prior-art
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.priorartdisclosure.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/prior-art")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 15)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "DP-2026-001-robotics/DISCLOSURE-001-robotics.md")
+    (:md/role :doc)
+    (:md/bytes 56781)
+    (:md/sha256 "fe0c669ba072dfe8a5d84ae9753ad67c0d1b8527b0f608c99e72e3f922fd7693"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "DP-2026-001-robotics/VERIFY.md")
+    (:md/role :doc)
+    (:md/bytes 3287)
+    (:md/sha256 "dd979f1923abdb8314c33d2cb083b8f556690ecd9e51c450ed874923cc63f3aa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-01-governor-gated-actuation.md")
+    (:md/role :doc)
+    (:md/bytes 9255)
+    (:md/sha256 "fc73d05fe523a78671eed62c8fa9570ba36ce561fd4bb0ba2004a30e17bf32b0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-02-capability-typed-actuation.md")
+    (:md/role :doc)
+    (:md/bytes 9049)
+    (:md/sha256 "f6a0da86a409483b6a872b3f4543ae9ee9881a3129d81ed62a923e834bc700a9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-03-pre-dispatch-verified-choreography.md")
+    (:md/role :doc)
+    (:md/bytes 7691)
+    (:md/sha256 "a413b1f7143892b4cc4e885a864aaa785ae9f4ea33f66e4b4267f159e70b6ca7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-04-deadman-chord-estop.md")
+    (:md/role :doc)
+    (:md/bytes 6186)
+    (:md/sha256 "03858f0accfdbe3293c7df2c230f93ff52cd991b614946621a969b42f3ba6314"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-05-actuator-bom-torque-gate.md")
+    (:md/role :doc)
+    (:md/bytes 7334)
+    (:md/sha256 "0aaac6e6147fd601b185d6693da6bb7f2796e22af814b0257352642a2fc28f17"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-06-single-dynamics-kernel.md")
+    (:md/role :doc)
+    (:md/bytes 9024)
+    (:md/sha256 "5ff0aaae62e1ca076c545aec940d1baaa6714fe77e4330a114b3833e46948bfa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-07-domain-randomization-as-data.md")
+    (:md/role :doc)
+    (:md/bytes 6678)
+    (:md/sha256 "31267805e174aad5ba06ba6093348bb6baf42f964010e087f6fdc580595daf2f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-08-unified-occupancy-fusion.md")
+    (:md/role :doc)
+    (:md/bytes 7894)
+    (:md/sha256 "f81777afcc6e964e3f7dc836cffe5c67e27d02549350fd15998b6f2e30f578ef"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-09-vehicle-parameterized-gnc.md")
+    (:md/role :doc)
+    (:md/bytes 6302)
+    (:md/sha256 "5f30e8ae47924538be0816bd9b7d28df9c7e247b1d65abaeef736ad9333a1892"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "DP-2026-001-robotics/tdcommons/DP-2026-001-10-content-addressed-execution.md")
+    (:md/role :doc)
+    (:md/bytes 8480)
+    (:md/sha256 "b4afe872c245df7f7715fa4e38e17408500fbf9a393e4883d9f6e863a23cf8a9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "DP-2026-001-robotics/tdcommons/SUBMISSION-SHEET.md")
+    (:md/role :doc)
+    (:md/bytes 12514)
+    (:md/sha256 "ace24de89bf830fa0afd2b9dd7be1ae06a6cee586aea7290c30ed381dd6c4133"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5143)
+    (:md/sha256 "fdf365ca432aa1ce15e171c9601c568a9d673c55d788324758565ab574a2bbfc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/dp-2026-001/full.md")
+    (:md/role :doc)
+    (:md/bytes 56781)
+    (:md/sha256 "fe0c669ba072dfe8a5d84ae9753ad67c0d1b8527b0f608c99e72e3f922fd7693"))
+
+)
